@@ -96,7 +96,13 @@ module.exports = [
       zh: '马良（MALEONN）1972 年生于上海，摄影师、视觉艺术家。他毕业于美术专业，早年担任艺术总监和广告导演。如今，他创作极具舞台感的影像，游走于戏剧、摄影、影像与装置之间，营造出梦幻、隐喻而常带讽刺意味的世界。',
     },
     works: [
+      { file: 'maleonn-2', width: 1000, height: 1000 },
       { file: 'maleonn-1', width: 1284, height: 868 },
+      { file: 'maleonn-5', width: 1200, height: 630 },
+      { file: 'maleonn-7', width: 667, height: 1000 },
+      { file: 'maleonn-4', width: 659, height: 439 },
+      { file: 'maleonn-3', width: 1024, height: 632 },
+      { file: 'maleonn-6', width: 595, height: 397 },
     ],
   },
   {
