@@ -2,10 +2,13 @@
 <% const a = t.association %>
 
 <header class="page-head">
-  <div class="wrap">
-    <p class="eyebrow"><%= a.eyebrow %></p>
-    <h1><%= a.h1 %></h1>
-    <p class="lead"><%= a.lead %></p>
+  <div class="wrap hero-grid">
+    <div class="hero-mark reveal" aria-hidden="true"><%- logos.mark %></div>
+    <div class="reveal">
+      <p class="eyebrow"><%= a.eyebrow %></p>
+      <h1><%= a.h1 %></h1>
+      <p class="lead"><%= a.lead %></p>
+    </div>
   </div>
 </header>
 

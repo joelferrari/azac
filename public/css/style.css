@@ -353,4 +353,5 @@ html:lang(zh) .label, html:lang(zh) .eyebrow, html:lang(zh) .nav a, html:lang(zh
 .site-footer .footer-legal a { color: #8d857b; text-decoration: underline; }
 .plan h3 { hyphens: auto; overflow-wrap: break-word; }
 /* Mots très longs (allemand) : césure automatique dans les titres plutôt que de déborder */
-h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+h1, h2, h3 { overflow-wrap: break-word; }
+html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { hyphens: auto; }
