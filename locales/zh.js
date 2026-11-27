@@ -315,6 +315,19 @@ module.exports = {
     quote: '支持 Zeng Art & Culture 协会，就是帮助为艺术家、公众以及瑞中两国文化打造一个长久的相遇之所。',
     cta: '成为合作伙伴',
     dossier: '如需包含预算与融资计划的完整项目介绍，欢迎来信索取。',
+    donate: {
+      label: '捐款',
+      h2: '支持协会',
+      lead: '每一笔捐款，无论多少，都将用于支付艺术家酬劳、制作展览，让项目得以实现。谢谢！',
+      qrHint: '用您的银行 App 扫描此二维码，收款信息将自动填写，您只需输入金额。（适用于瑞士银行账户）',
+      qrAlt: 'Zeng Art & Culture 协会的瑞士付款二维码',
+      holder: '收款人',
+      iban: 'IBAN',
+      bic: 'SWIFT / BIC',
+      iid: 'IID（清算号）',
+      copy: '复制',
+      copied: '已复制',
+    },
   },
 
   contact: {

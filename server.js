@@ -10,6 +10,14 @@ const site = {
   name: 'Association Zeng Art & Culture',
   city: 'La Tour-de-Peilz',
   email: 'info@azac.ch',
+  // Coordonnées bancaires (page Soutenir) — QR-code : public/img/qr-don.svg
+  bank: {
+    holder: 'Association Zeng Art & Culture',
+    address: ['Route de Chailly 108', '1814 La Tour-de-Peilz'],
+    iban: 'CH67 8080 8003 0921 6043 6',
+    bic: 'RAIFCH22',
+    iid: '80808',
+  },
 };
 
 // Langues du site : l'ordre est celui du sélecteur ; la première est la langue par défaut
@@ -88,6 +96,12 @@ PAGES.slice(1).forEach((page) => {
 app.use((req, res) => {
   const lang = LANGS.find((l) => req.path.startsWith(`/${l}/`) || req.path === `/${l}`) || DEFAULT_LANG;
   render(res, lang, '404', '404', 404);
+});
+
+// Erreur inattendue : on la note dans la console du serveur, sans montrer de détails techniques au visiteur
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).type('text/plain; charset=utf-8').send('Une erreur est survenue. Merci de réessayer plus tard. — An error occurred, please try again later.');
 });
 
 app.listen(PORT, () => console.log(`AZAC en ligne sur http://localhost:${PORT}`));

@@ -32,3 +32,15 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 } else {
   items.forEach((el) => el.classList.add('in'));
 }
+
+// Bouton « Copier » (IBAN sur la page Soutenir)
+document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      const label = btn.textContent;
+      btn.textContent = btn.dataset.done;
+      setTimeout(() => { btn.textContent = label; }, 2000);
+    } catch (e) { /* presse-papiers indisponible : l'IBAN reste sélectionnable */ }
+  });
+});

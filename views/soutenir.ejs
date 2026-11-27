@@ -9,6 +9,26 @@
   </div>
 </header>
 
+<section class="donate" id="don">
+  <div class="wrap donate-grid">
+    <div>
+      <p class="label"><%= s.donate.label %></p>
+      <h2><%= s.donate.h2 %></h2>
+      <p class="lead muted" style="margin-top:1.2rem"><%= s.donate.lead %></p>
+      <dl class="bank">
+        <div><dt><%= s.donate.holder %></dt><dd><%= site.bank.holder %><br><%= site.bank.address.join(', ') %></dd></div>
+        <div><dt><%= s.donate.iban %></dt><dd><span class="mono" id="iban"><%= site.bank.iban %></span> <button class="copy" type="button" data-copy="<%= site.bank.iban.replace(/ /g, '') %>" data-done="<%= s.donate.copied %>"><%= s.donate.copy %></button></dd></div>
+        <div><dt><%= s.donate.bic %></dt><dd class="mono"><%= site.bank.bic %></dd></div>
+        <div><dt><%= s.donate.iid %></dt><dd class="mono"><%= site.bank.iid %></dd></div>
+      </dl>
+    </div>
+    <figure class="qr">
+      <img src="/img/qr-don.svg?v=<%= v('img/qr-don.svg') %>" width="260" height="260" alt="<%= s.donate.qrAlt %>">
+      <figcaption><%= s.donate.qrHint %></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <p class="label"><%= s.forms.label %></p>

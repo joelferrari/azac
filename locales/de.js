@@ -315,6 +315,19 @@ module.exports = {
     quote: 'Wer den Verein Zeng Art & Culture unterstützt, trägt dazu bei, einen dauerhaften Begegnungsort für Kunstschaffende, Publikum sowie Schweizer und chinesische Kultur zu schaffen.',
     cta: 'Partner werden',
     dossier: 'Unser vollständiges Projektdossier mit Budget und Finanzierungsplan senden wir Ihnen gerne auf Anfrage zu.',
+    donate: {
+      label: 'Spenden',
+      h2: 'Den Verein unterstützen',
+      lead: 'Jede Spende, auch eine kleine, hilft, die Kunstschaffenden zu bezahlen, Ausstellungen zu realisieren und das Projekt lebendig zu machen. Vielen Dank!',
+      qrHint: 'Scannen Sie diesen QR-Code mit Ihrer Banking-App: Die Angaben werden automatisch übernommen, Sie wählen nur noch den Betrag.',
+      qrAlt: 'Schweizer Zahlungs-QR-Code des Vereins Zeng Art & Culture',
+      holder: 'Begünstigter',
+      iban: 'IBAN',
+      bic: 'SWIFT / BIC',
+      iid: 'IID (Clearing-Nr.)',
+      copy: 'Kopieren',
+      copied: 'Kopiert',
+    },
   },
 
   contact: {

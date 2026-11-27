@@ -315,6 +315,19 @@ module.exports = {
     quote: 'Soutenir l’Association Zeng Art & Culture, c’est contribuer à créer un espace durable de rencontre entre artistes, publics et cultures suisse et chinoise.',
     cta: 'Devenir partenaire',
     dossier: 'Notre dossier de présentation complet, avec budget et plan de financement, est disponible sur demande.',
+    donate: {
+      label: 'Faire un don',
+      h2: 'Soutenir l’association',
+      lead: 'Chaque don, même modeste, aide à rémunérer les artistes, à produire les expositions et à faire vivre le projet. Merci !',
+      qrHint: 'Scannez ce QR-code avec l’app de votre banque : les coordonnées s’affichent automatiquement, il ne reste qu’à choisir le montant.',
+      qrAlt: 'QR-code de paiement suisse de l’Association Zeng Art & Culture',
+      holder: 'Bénéficiaire',
+      iban: 'IBAN',
+      bic: 'SWIFT / BIC',
+      iid: 'IID (n° de clearing)',
+      copy: 'Copier',
+      copied: 'Copié',
+    },
   },
 
   contact: {

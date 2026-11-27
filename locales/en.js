@@ -315,6 +315,19 @@ module.exports = {
     quote: 'Supporting the Zeng Art & Culture Association means helping to create a lasting meeting place for artists, audiences, and Swiss and Chinese cultures.',
     cta: 'Become a partner',
     dossier: 'Our full presentation dossier, including budget and financing plan, is available on request.',
+    donate: {
+      label: 'Make a donation',
+      h2: 'Support the association',
+      lead: 'Every donation, however small, helps pay the artists, produce the exhibitions and bring the project to life. Thank you!',
+      qrHint: 'Scan this QR code with your banking app: the details fill in automatically, you only need to choose the amount.',
+      qrAlt: 'Swiss payment QR code of the Zeng Art & Culture Association',
+      holder: 'Beneficiary',
+      iban: 'IBAN',
+      bic: 'SWIFT / BIC',
+      iid: 'IID (clearing no.)',
+      copy: 'Copy',
+      copied: 'Copied',
+    },
   },
 
   contact: {
