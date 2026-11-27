@@ -20,12 +20,13 @@
       <div>
         <p class="label"><%= t.artists.countries[a.country] %></p>
         <h2><%= a.name %></h2>
-        <p class="muted"><%= a.role[lang] %></p>
+        <p class="muted"><%= a.discipline[lang] %></p>
       </div>
     </header>
+    <% if (a.bio) { %><p class="artist-bio"><%= a.bio[lang] %></p><% } %>
     <% (a.sets || [{ works: a.works }]).forEach((set) => { %>
       <% if (set.title) { %><h3 class="set-title"><%= set.title[lang] %></h3><% } %>
-      <div class="works works-4">
+      <div class="works works-4 works-n<%= Math.min(set.works.length, 4) %>">
         <% set.works.forEach((w) => { %>
           <%- include('partials/work', { a, w, showArtist: false }) %>
         <% }) %>

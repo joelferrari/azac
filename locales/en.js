@@ -46,11 +46,11 @@ module.exports = {
     all: 'Meet the artists',
     alt: 'Artwork by',
     enlarge: 'Enlarge',
-    countries: { ch: 'Switzerland', cn: 'China' },
+    countries: { ch: 'Switzerland', cn: 'China', 'gb-ch': 'United Kingdom · Switzerland' },
     page: {
       eyebrow: 'Artists',
       h1: 'Swiss and Chinese artists',
-      lead: 'Painting, printmaking, sculpture, photography: an overview of the artists who accompany the Zeng Art & Culture Association.',
+      lead: 'Sculpture, photography, illustration, printmaking, painting: the Swiss and Chinese artists of our first exhibition season and our network.',
     },
   },
 
@@ -128,13 +128,21 @@ module.exports = {
       ],
       cta: 'Are you an artist? Write to us',
     },
+    bridge: {
+      label: 'A two-way bridge',
+      h2: 'Welcoming in Switzerland, supporting in China',
+      paras: [
+        'AZAC welcomes Chinese artists to Switzerland, and also wants to help Swiss artists develop opportunities in China.',
+        'In practice: identifying relevant venues, making first contacts, facilitating exchanges and helping to prepare applications, residencies or exhibition projects — for example with international artist residencies in Shanghai.',
+      ],
+    },
     committee: {
       label: 'Our board',
       h2: 'A human-scale organisation',
       lead: 'The association is led by two founding members with complementary skills in artistic creation, art direction, communication and intercultural exchange.',
       people: [
-        { name: 'Zeng GU-MAUROY', role: 'President' },
-        { name: 'Joël FERRARI', role: 'Secretary' },
+        { name: 'Zeng GU-MAUROY', role: 'President', desc: 'Designer, artist and collector, originally from Shanghai and based in Switzerland.' },
+        { name: 'Joël FERRARI', role: 'Secretary', desc: 'Graphic designer and art director: publishing, image and cultural projects.' },
       ],
       note: 'The association works with external professionals and partners as each project requires: artists, photographers, translators, printers, cultural speakers and outreach specialists. The board serves on a voluntary basis.',
     },
@@ -143,7 +151,7 @@ module.exports = {
   espace: {
     eyebrow: 'Project · La Tour-de-Peilz',
     h1: 'A living space for art, books and culture',
-    lead: 'The association plans to open a cultural space of about 30 m² in La Tour-de-Peilz: accessible and welcoming, with a programme renewed every month.',
+    lead: 'The association plans to open an accessible, welcoming cultural space in La Tour-de-Peilz, with a programme renewed roughly every month. The search for a venue is under way.',
     concept: {
       label: 'The concept',
       h2: 'Two artists, one dialogue',
@@ -166,17 +174,34 @@ module.exports = {
         'Encounters between artists, audiences and cultures',
       ],
     },
-    figures: {
-      label: 'Planned programme',
-      h2: 'First-year goals',
-      items: [
-        { n: '10', t: 'exhibitions' },
-        { n: '20', t: 'artists: 10 Swiss and 10 Chinese' },
-        { n: '10', t: 'openings or talks' },
-        { n: '5–10', t: 'featured publications' },
-        { n: '1,000+', t: 'expected visitors' },
+    place: {
+      label: 'Our venue',
+      h2: 'Settling in La Tour-de-Peilz',
+      paras: [
+        'A first option did not work out: we are actively continuing our search for a suitable space in the municipality.',
+        'The project was designed to adapt to different spaces without losing its artistic direction: the programme, the artists and the model remain valid whatever venue is chosen.',
       ],
-      note: 'These figures are projected targets, not results already achieved.',
+      cta: 'Know of a space? Write to us',
+    },
+    firstProject: {
+      label: 'First project',
+      h2: '“Crossed Bestiaries”',
+      lead: 'A first project already in place, ready to be shown as soon as we open: an encounter between a Chinese artist and a Swiss artist.',
+      theme: 'Intimate memory ↔ observing the living world',
+      chinese: 'Chinese artist',
+      swiss: 'Swiss artist',
+    },
+    figures: {
+      label: 'First season 2027',
+      h2: 'A regular season, planned for 2027',
+      items: [
+        { n: '10', t: 'capsule exhibitions' },
+        { n: '20', t: 'artists: 10 Swiss and 10 Chinese' },
+        { n: '10', t: 'talks or openings' },
+        { n: '5–10', t: 'publications or editorial objects' },
+        { n: '1,000–1,200', t: 'target visitors' },
+      ],
+      note: 'A target format, adjustable to the opening date and the chosen venue. These figures are goals, not results already achieved.',
     },
     why: {
       label: 'Why La Tour-de-Peilz?',
@@ -212,7 +237,18 @@ module.exports = {
       label: 'Our publications',
       h2: 'Artists’ books',
       lead: 'Books created with the artists to carry their work beyond the exhibition.',
+      sale: 'On sale at the shop of the Musée cantonal des Beaux-Arts de Lausanne (MCBA)',
       artistLink: 'See the artist’s work',
+    },
+    projects: {
+      label: 'In preparation',
+      h2: 'Three book projects',
+      lead: 'Books developed around the artists and their worlds.',
+      items: [
+        { file: 'projet-a-jenny', author: 'WANG Yanling', title: 'To Jenny' },
+        { file: 'projet-myths-from-the-abyss', author: 'Audrey PIGUET', title: 'Myths from the Abyss' },
+        { file: 'projet-art-of-lacquer', author: 'WU Qi Ping', title: 'The Art of Lacquer' },
+      ],
     },
     approach: {
       label: 'Our approach',

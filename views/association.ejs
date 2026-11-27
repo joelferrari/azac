@@ -38,6 +38,13 @@
   </div>
 </section>
 
+<section class="section-tint">
+  <div class="wrap split">
+    <div><p class="label"><%= a.bridge.label %></p><h2><%= a.bridge.h2 %></h2></div>
+    <div><% a.bridge.paras.forEach((p) => { %><p><%= p %></p><% }) %></div>
+  </div>
+</section>
+
 <section class="section-dark">
   <div class="wrap">
     <p class="label"><%= a.committee.label %></p>
@@ -45,7 +52,7 @@
     <p class="lead soft" style="max-width:60ch;margin-top:1.4rem"><%= a.committee.lead %></p>
     <div class="people">
       <% a.committee.people.forEach((p) => { %>
-        <div class="person"><h3><%= p.name %></h3><p class="soft"><%= p.role %></p></div>
+        <div class="person"><h3><%= p.name %></h3><p class="label"><%= p.role %></p><% if (p.desc) { %><p class="soft"><%= p.desc %></p><% } %></div>
       <% }) %>
     </div>
     <p class="soft" style="max-width:70ch"><%= a.committee.note %></p>

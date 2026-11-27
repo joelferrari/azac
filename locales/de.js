@@ -46,11 +46,11 @@ module.exports = {
     all: 'Die Kunstschaffenden entdecken',
     alt: 'Werk von',
     enlarge: 'Vergrössern',
-    countries: { ch: 'Schweiz', cn: 'China' },
+    countries: { ch: 'Schweiz', cn: 'China', 'gb-ch': 'Grossbritannien · Schweiz' },
     page: {
       eyebrow: 'Kunstschaffende',
       h1: 'Kunstschaffende aus der Schweiz und China',
-      lead: 'Malerei, Druckgrafik, Skulptur, Fotografie: ein Überblick über die Kunstschaffenden, die den Verein Zeng Art & Culture begleiten.',
+      lead: 'Skulptur, Fotografie, Illustration, Druckgrafik, Malerei: die Schweizer und chinesischen Kunstschaffenden unserer ersten Ausstellungssaison und unseres Netzwerks.',
     },
   },
 
@@ -128,13 +128,21 @@ module.exports = {
       ],
       cta: 'Sind Sie Künstlerin oder Künstler? Schreiben Sie uns',
     },
+    bridge: {
+      label: 'Eine Brücke in beide Richtungen',
+      h2: 'In der Schweiz empfangen, in China begleiten',
+      paras: [
+        'AZAC empfängt chinesische Kunstschaffende in der Schweiz und möchte zugleich Schweizer Kunstschaffenden helfen, Möglichkeiten in China zu entwickeln.',
+        'Konkret: passende Orte finden, erste Kontakte knüpfen, den Austausch erleichtern und bei Bewerbungen, Residenzen oder Ausstellungsprojekten helfen – zum Beispiel bei internationalen Künstlerresidenzen in Shanghai.',
+      ],
+    },
     committee: {
       label: 'Unser Vorstand',
       h2: 'Ein Verein mit menschlichem Mass',
       lead: 'Der Verein wird von zwei Gründungsmitgliedern getragen, die sich in den Bereichen künstlerisches Schaffen, Art Direction, Kommunikation und interkultureller Austausch ergänzen.',
       people: [
-        { name: 'Zeng GU-MAUROY', role: 'Präsidentin' },
-        { name: 'Joël FERRARI', role: 'Sekretär' },
+        { name: 'Zeng GU-MAUROY', role: 'Präsidentin', desc: 'Designerin, Künstlerin und Sammlerin, aus Shanghai stammend und in der Schweiz ansässig.' },
+        { name: 'Joël FERRARI', role: 'Sekretär', desc: 'Grafiker und Art Director: Edition, Bild und Kulturprojekte.' },
       ],
       note: 'Je nach Projekt arbeitet der Verein mit externen Fachleuten und Partnern zusammen: Kunstschaffende, Fotografinnen, Übersetzer, Druckereien, Kulturschaffende und Vermittlungsfachleute. Der Vorstand ist ehrenamtlich tätig.',
     },
@@ -143,7 +151,7 @@ module.exports = {
   espace: {
     eyebrow: 'Projekt · La Tour-de-Peilz',
     h1: 'Ein lebendiger Ort für Kunst, Bücher und Kultur',
-    lead: 'Der Verein möchte in La Tour-de-Peilz einen Kulturraum von rund 30 m² eröffnen – zugänglich, einladend und mit einem monatlich wechselnden Programm.',
+    lead: 'Der Verein möchte in La Tour-de-Peilz einen zugänglichen, einladenden Kulturraum eröffnen, dessen Programm etwa jeden Monat wechselt. Die Suche nach einem Lokal läuft.',
     concept: {
       label: 'Das Konzept',
       h2: 'Zwei Kunstschaffende, ein Dialog',
@@ -166,17 +174,34 @@ module.exports = {
         'Begegnungen zwischen Kunstschaffenden, Publikum und Kulturen',
       ],
     },
-    figures: {
-      label: 'Geplantes Programm',
-      h2: 'Ziele für das erste Jahr',
-      items: [
-        { n: '10', t: 'Ausstellungen' },
-        { n: '20', t: 'Kunstschaffende: 10 aus der Schweiz, 10 aus China' },
-        { n: '10', t: 'Vernissagen oder Begegnungen' },
-        { n: '5–10', t: 'vorgestellte Publikationen' },
-        { n: '1’000+', t: 'erwartete Besuchende' },
+    place: {
+      label: 'Unser Ort',
+      h2: 'In La Tour-de-Peilz Fuss fassen',
+      paras: [
+        'Eine erste Möglichkeit liess sich nicht verwirklichen: Wir suchen weiterhin aktiv nach einem geeigneten Raum in der Gemeinde.',
+        'Das Projekt ist so angelegt, dass es sich an verschiedene Räume anpassen kann, ohne seine künstlerische Linie zu verlieren: Programm, Kunstschaffende und Modell bleiben unabhängig vom gewählten Ort bestehen.',
       ],
-      note: 'Diese Kennzahlen sind Zielwerte und keine bereits erreichten Ergebnisse.',
+      cta: 'Kennen Sie ein Lokal? Schreiben Sie uns',
+    },
+    firstProject: {
+      label: 'Erstes Projekt',
+      h2: '«Gekreuzte Bestiarien»',
+      lead: 'Ein erstes, bereits ausgearbeitetes Projekt, das ab der Eröffnung gezeigt werden kann: die Begegnung einer chinesischen und einer Schweizer Künstlerin.',
+      theme: 'Intime Erinnerung ↔ Beobachtung des Lebendigen',
+      chinese: 'Chinesische Künstlerin',
+      swiss: 'Schweizer Künstlerin',
+    },
+    figures: {
+      label: 'Erste Saison 2027',
+      h2: 'Eine regelmässige Saison, geplant für 2027',
+      items: [
+        { n: '10', t: 'Kapsel-Ausstellungen' },
+        { n: '20', t: 'Kunstschaffende: 10 aus der Schweiz, 10 aus China' },
+        { n: '10', t: 'Begegnungen oder Vernissagen' },
+        { n: '5–10', t: 'Publikationen oder Editionsobjekte' },
+        { n: '1’000–1’200', t: 'angestrebte Besuchende' },
+      ],
+      note: 'Ein Zielformat, anpassbar an Eröffnungsdatum und gewählten Ort. Diese Zahlen sind Ziele und keine bereits erreichten Ergebnisse.',
     },
     why: {
       label: 'Warum La Tour-de-Peilz?',
@@ -212,7 +237,18 @@ module.exports = {
       label: 'Unsere Publikationen',
       h2: 'Künstlerbücher',
       lead: 'Bücher, die gemeinsam mit den Kunstschaffenden entstehen und ihre Werke über die Ausstellung hinaus weitertragen.',
+      sale: 'Erhältlich im Shop des Musée cantonal des Beaux-Arts de Lausanne (MCBA)',
       artistLink: 'Werke der Künstlerin ansehen',
+    },
+    projects: {
+      label: 'In Vorbereitung',
+      h2: 'Drei Buchprojekte',
+      lead: 'Bücher, die rund um die Kunstschaffenden und ihre Welten entstehen.',
+      items: [
+        { file: 'projet-a-jenny', author: 'WANG Yanling', title: 'An Jenny' },
+        { file: 'projet-myths-from-the-abyss', author: 'Audrey PIGUET', title: 'Myths from the Abyss' },
+        { file: 'projet-art-of-lacquer', author: 'WU Qi Ping', title: 'Die Kunst des Lackierens' },
+      ],
     },
     approach: {
       label: 'Unser Ansatz',

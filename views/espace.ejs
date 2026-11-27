@@ -30,6 +30,35 @@
 </section>
 
 <section class="section-tint">
+  <div class="wrap split">
+    <div><p class="label"><%= e.place.label %></p><h2><%= e.place.h2 %></h2></div>
+    <div>
+      <% e.place.paras.forEach((p) => { %><p><%= p %></p><% }) %>
+      <div class="actions"><a class="btn" href="<%= url('contact') %>"><%= e.place.cta %></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="first-project">
+  <div class="wrap">
+    <p class="label"><%= e.firstProject.label %></p>
+    <h2><%= e.firstProject.h2 %></h2>
+    <p class="lead muted" style="max-width:56ch;margin-top:1.2rem"><%= e.firstProject.lead %></p>
+    <div class="duo">
+      <figure>
+        <img src="/img/projets/bestiaires-wang-yanling.jpg" width="896" height="1125" loading="lazy" decoding="async" alt="WANG Yanling">
+        <figcaption><span class="label"><%= e.firstProject.chinese %></span><a href="<%= url('artistes') %>#wang-yan-ling">WANG Yanling</a></figcaption>
+      </figure>
+      <p class="duo-theme"><%= e.firstProject.theme %></p>
+      <figure>
+        <img src="/img/projets/bestiaires-lisa-voisard.jpg" width="753" height="1000" loading="lazy" decoding="async" alt="Lisa VOISARD">
+        <figcaption><span class="label"><%= e.firstProject.swiss %></span><a href="<%= url('artistes') %>#lisa-voisard">Lisa VOISARD</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section-tint">
   <div class="wrap">
     <p class="label"><%= e.figures.label %></p>
     <h2><%= e.figures.h2 %></h2>

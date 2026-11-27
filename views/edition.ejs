@@ -30,6 +30,7 @@
         <div class="book-text">
           <h3 class="book-title"><%= b.title %></h3>
           <p class="book-meta"><%= b.author %><% if (b.years) { %> · <%= b.years %><% } %></p>
+          <p class="book-sale"><%= e.books.sale %></p>
           <% b.text[lang].forEach((p) => { %><p><%= p %></p><% }) %>
           <div class="book-thumbs">
             <% b.images.slice(1).forEach((im) => { %>
@@ -47,6 +48,22 @@
 
 <section class="section-tint">
   <div class="wrap">
+    <p class="label"><%= e.projects.label %></p>
+    <h2><%= e.projects.h2 %></h2>
+    <p class="lead muted" style="max-width:52ch;margin-top:1.2rem"><%= e.projects.lead %></p>
+    <div class="book-projects">
+      <% e.projects.items.forEach((b) => { %>
+        <figure>
+          <img src="/img/livres/<%= b.file %>-800.jpg" width="<%= b.file === 'projet-art-of-lacquer' ? 800 : 732 %>" height="800" loading="lazy" decoding="async" alt="<%= b.title %> — <%= b.author %>">
+          <figcaption><strong><%= b.author %></strong><em><%= b.title %></em></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <p class="label"><%= e.steps.label %></p>
     <h2><%= e.steps.h2 %></h2>
     <ol class="steps">
@@ -55,7 +72,7 @@
   </div>
 </section>
 
-<section>
+<section class="section-tint">
   <div class="wrap split">
     <div><p class="label"><%= e.contents.label %></p><h2><%= e.contents.h2 %></h2></div>
     <div><%- include('partials/checklist', { items: e.contents.list }) %></div>

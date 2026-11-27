@@ -46,11 +46,11 @@ module.exports = {
     all: '认识艺术家',
     alt: '作品：',
     enlarge: '放大',
-    countries: { ch: '瑞士', cn: '中国' },
+    countries: { ch: '瑞士', cn: '中国', 'gb-ch': '英国 · 瑞士' },
     page: {
       eyebrow: '艺术家',
       h1: '瑞士与中国艺术家',
-      lead: '绘画、版画、雕塑、摄影：认识与 Zeng Art & Culture 协会同行的艺术家。',
+      lead: '雕塑、摄影、插画、版画、绘画：我们首个展览季及艺术家网络中的瑞士与中国艺术家。',
     },
   },
 
@@ -128,13 +128,21 @@ module.exports = {
       ],
       cta: '您是艺术家？欢迎来信',
     },
+    bridge: {
+      label: '双向的桥梁',
+      h2: '在瑞士接待，在中国陪伴',
+      paras: [
+        'AZAC 在瑞士接待中国艺术家，同时也希望帮助瑞士艺术家在中国拓展机会。',
+        '具体而言：寻找合适的场地、建立初步联系、促进交流，并协助准备申请、驻留或展览项目——例如上海的国际艺术家驻留机构。',
+      ],
+    },
     committee: {
       label: '理事会',
       h2: '小而精的团队',
       lead: '协会由两位创始成员发起，他们在艺术创作、艺术指导、传播和跨文化交流方面各有所长、优势互补。',
       people: [
-        { name: 'Zeng GU-MAUROY', role: '会长' },
-        { name: 'Joël FERRARI', role: '秘书' },
+        { name: 'Zeng GU-MAUROY', role: '会长', desc: '设计师、艺术家、收藏家，来自上海，现定居瑞士。' },
+        { name: 'Joël FERRARI', role: '秘书', desc: '平面设计师、艺术总监：出版、图像与文化项目。' },
       ],
       note: '协会将根据项目需要，与外部专业人士和合作伙伴共同工作，包括艺术家、摄影师、译者、印刷商、文化工作者和艺术推广专家。理事会成员均为义务服务。',
     },
@@ -143,7 +151,7 @@ module.exports = {
   espace: {
     eyebrow: '项目 · La Tour-de-Peilz',
     h1: '融合艺术、出版与文化的活力空间',
-    lead: '协会计划在 La Tour-de-Peilz 开设一个约 30 平方米的文化空间：开放、温馨，每月更新展览。',
+    lead: '协会计划在 La Tour-de-Peilz 开设一个开放、温馨的文化空间，展览约每月更新。目前正在寻找场地。',
     concept: {
       label: '空间理念',
       h2: '两位艺术家，一场对话',
@@ -166,17 +174,34 @@ module.exports = {
         '艺术家、公众与文化之间的相遇',
       ],
     },
-    figures: {
-      label: '年度计划',
-      h2: '第一年目标',
-      items: [
-        { n: '10', t: '场展览' },
-        { n: '20', t: '位艺术家：瑞士、中国各 10 位' },
-        { n: '10', t: '场开幕式或交流活动' },
-        { n: '5–10', t: '本重点推介的出版物' },
-        { n: '1000+', t: '预计访客人次' },
+    place: {
+      label: '我们的场地',
+      h2: '扎根 La Tour-de-Peilz',
+      paras: [
+        '最初的一处选址未能落实，我们正积极在当地继续寻找合适的空间。',
+        '项目的设计可适应不同空间而不失艺术方向：无论最终选择哪个场地，展览计划、艺术家与运作模式都保持不变。',
       ],
-      note: '以上数据为预期目标，并非已取得的成果。',
+      cta: '如有合适的场地，欢迎来信',
+    },
+    firstProject: {
+      label: '首个项目',
+      h2: '《交错的动物志》',
+      lead: '一个已准备就绪、开幕即可呈现的项目：一位中国艺术家与一位瑞士艺术家的相遇。',
+      theme: '私密的记忆 ↔ 对生命的观察',
+      chinese: '中国艺术家',
+      swiss: '瑞士艺术家',
+    },
+    figures: {
+      label: '2027 首个展览季',
+      h2: '为 2027 年规划的常态展览季',
+      items: [
+        { n: '10', t: '场小型展览' },
+        { n: '20', t: '位艺术家：瑞士、中国各 10 位' },
+        { n: '10', t: '场交流活动或开幕式' },
+        { n: '5–10', t: '本出版物或出版作品' },
+        { n: '1000–1200', t: '预计访客人次' },
+      ],
+      note: '目标形式，可根据开幕日期与场地调整。以上数据为目标，并非已取得的成果。',
     },
     why: {
       label: '为什么选择 La Tour-de-Peilz？',
@@ -212,7 +237,18 @@ module.exports = {
       label: '我们的出版物',
       h2: '艺术家书籍',
       lead: '与艺术家共同打造的书籍，让作品在展览之外延续。',
+      sale: '于洛桑州立美术馆（MCBA）商店有售',
       artistLink: '查看艺术家作品',
+    },
+    projects: {
+      label: '筹备中',
+      h2: '三个书籍项目',
+      lead: '围绕艺术家及其创作世界开发的书籍。',
+      items: [
+        { file: 'projet-a-jenny', author: 'WANG Yanling', title: '致珍妮' },
+        { file: 'projet-myths-from-the-abyss', author: 'Audrey PIGUET', title: 'Myths from the Abyss' },
+        { file: 'projet-art-of-lacquer', author: 'WU Qi Ping', title: 'The Art of Lacquer' },
+      ],
     },
     approach: {
       label: '我们的理念',
