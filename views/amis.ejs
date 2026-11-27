@@ -2,7 +2,8 @@
 <%
   const a = t.amis;
   const f = form.values;
-  const price = (c) => { const p = 'CHF ' + c.amount + '.–'; return !c.from ? p : a.fromAfter ? p + ' ' + a.from : a.from + ' ' + p; };
+  // « CHF » et le montant restent toujours ensemble (espace insécable)
+  const price = (c) => { const p = 'CHF\u00a0' + c.amount + '.–'; return !c.from ? p : a.fromAfter ? p + ' ' + a.from : a.from + ' ' + p; };
   // Remplace {email} / {privacy} dans un texte déjà échappé par un lien
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const withLinks = (s) => esc(s)
