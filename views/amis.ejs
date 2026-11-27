@@ -1,0 +1,151 @@
+<%- include('partials/top') %>
+<%
+  const a = t.amis;
+  const f = form.values;
+  const price = (c) => { const p = 'CHF ' + c.amount + '.–'; return !c.from ? p : a.fromAfter ? p + ' ' + a.from : a.from + ' ' + p; };
+  // Remplace {email} / {privacy} dans un texte déjà échappé par un lien
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const withLinks = (s) => esc(s)
+    .replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`)
+    .replace('{privacy}', `<a href="${url('confidentialite')}">${esc(t.titles.confidentialite.toLowerCase())}</a>`);
+  const chosen = amisCategories.find((c) => c.id === f.category);
+%>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><%= a.eyebrow %></p>
+    <h1><%= a.h1 %></h1>
+    <p class="lead"><%= a.lead %></p>
+  </div>
+</header>
+
+<% if (form.sent && chosen) { %>
+<section class="section-dark friends-done" id="merci">
+  <div class="wrap donate-grid">
+    <div>
+      <h2><%= a.sentH %></h2>
+      <p class="soft" style="margin-top:1.2rem"><%= a.sent %></p>
+      <p class="label" style="margin-top:2rem"><%= chosen.name[lang] %> · <%= price(chosen) %></p>
+      <p class="soft"><%= a.reference %> : <span class="mono"><%= chosen.qr %></span></p>
+    </div>
+    <figure class="qr">
+      <img src="/img/qr-amis-<%= chosen.id %>.svg?v=<%= v('img/qr-amis-' + chosen.id + '.svg') %>" width="260" height="260" alt="QR <%= chosen.name[lang] %>">
+    </figure>
+  </div>
+</section>
+<% } %>
+
+<section>
+  <div class="wrap">
+    <p class="label"><%= a.categoriesLabel %></p>
+    <h2><%= a.categoriesH2 %></h2>
+    <div class="cards plans">
+      <% amisCategories.forEach((c) => { %>
+        <div class="card plan">
+          <h3><%= c.name[lang] %></h3>
+          <p class="plan-price"><% if (c.from && !a.fromAfter) { %><small><%= a.from %></small> <% } %>CHF&nbsp;<%= c.amount %>.–<% if (c.from && a.fromAfter) { %> <small><%= a.from %></small><% } %></p>
+          <p class="plan-year"><%= a.perYear %></p>
+          <% if (c.note) { %><p class="plan-note"><%= c.note[lang] %></p><% } %>
+          <a class="btn" href="#inscription" data-plan="<%= c.id %>"><%= a.choose %></a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section-tint">
+  <div class="wrap">
+    <p class="label"><%= a.benefitsLabel %></p>
+    <h2><%= a.benefitsH2 %></h2>
+    <div class="benefits">
+      <% a.benefits.forEach((b) => { %>
+        <div>
+          <h3><%= b.h %></h3>
+          <%- include('partials/checklist', { items: b.list }) %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section id="inscription">
+  <div class="wrap split">
+    <div>
+      <p class="label"><%= a.formLabel %></p>
+      <h2><%= a.formH2 %></h2>
+      <p class="muted" style="margin-top:1.2rem"><%= a.formLead %></p>
+    </div>
+    <div>
+      <% if (!form.enabled) { %>
+        <p class="form-note"><%- withLinks(a.disabled) %></p>
+      <% } else if (form.sent) { %>
+        <p class="form-note"><a href="#merci"><%= a.sentH %></a></p>
+      <% } else { %>
+        <% if (form.failed) { %><p class="form-error" role="alert"><%- withLinks(a.failed) %></p><% } %>
+        <form class="friends-form" method="post" action="<%= url('amis') %>#inscription" novalidate>
+          <label class="field<%= form.errors.category ? ' has-error' : '' %>">
+            <span><%= a.fields.category %></span>
+            <select name="category" id="plan" required>
+              <% amisCategories.forEach((c) => { %>
+                <option value="<%= c.id %>"<%= (f.category || 'individuel') === c.id ? ' selected' : '' %>><%= c.name[lang] %> — <%= price(c) %></option>
+              <% }) %>
+            </select>
+            <% if (form.errors.category) { %><em><%= a.errors.category %></em><% } %>
+          </label>
+          <label class="field<%= form.errors.name ? ' has-error' : '' %>">
+            <span><%= a.fields.name %></span>
+            <input type="text" name="name" autocomplete="name" required maxlength="120" value="<%= f.name || '' %>">
+            <% if (form.errors.name) { %><em><%= a.errors.name %></em><% } %>
+          </label>
+          <label class="field<%= form.errors.email ? ' has-error' : '' %>">
+            <span><%= a.fields.email %></span>
+            <input type="email" name="email" autocomplete="email" required maxlength="160" value="<%= f.email || '' %>">
+            <% if (form.errors.email) { %><em><%= a.errors.email %></em><% } %>
+          </label>
+          <label class="field">
+            <span><%= a.fields.address %></span>
+            <textarea name="address" rows="2" autocomplete="street-address" maxlength="300"><%= f.address || '' %></textarea>
+          </label>
+          <label class="field">
+            <span><%= a.fields.message %></span>
+            <textarea name="message" rows="3" maxlength="1500"><%= f.message || '' %></textarea>
+          </label>
+          <!-- Champ piège : invisible pour les visiteurs, rempli par les robots -->
+          <label class="trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check<%= form.errors.consent ? ' has-error' : '' %>">
+            <input type="checkbox" name="consent" required<%= f.consent ? ' checked' : '' %>>
+            <span><%- withLinks(a.fields.consent) %></span>
+          </label>
+          <% if (form.errors.consent) { %><p class="form-error"><%= a.errors.consent %></p><% } %>
+          <button class="btn btn-solid" type="submit"><%= a.submit %></button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section-tint" id="paiement">
+  <div class="wrap">
+    <p class="label"><%= a.payLabel %></p>
+    <h2><%= a.payH2 %></h2>
+    <p class="muted" style="max-width:60ch;margin-top:1.2rem"><%= a.payLead %></p>
+    <div class="qr-list">
+      <% amisCategories.forEach((c) => { %>
+        <figure class="qr" id="qr-<%= c.id %>">
+          <img src="/img/qr-amis-<%= c.id %>.svg?v=<%= v('img/qr-amis-' + c.id + '.svg') %>" width="200" height="200" loading="lazy" alt="QR <%= c.name[lang] %>">
+          <figcaption><strong><%= c.name[lang] %></strong><br><%= price(c) %></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+    <p class="muted" style="margin-top:2rem">IBAN <span class="mono"><%= site.bank.iban %></span> · <%= site.bank.holder %></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div><p class="label"><%= a.notesLabel %></p></div>
+    <div><%- include('partials/checklist', { items: a.notes }) %></div>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

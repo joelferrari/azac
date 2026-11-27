@@ -1,0 +1,28 @@
+<%- include('partials/top') %>
+<%
+  const c = t.confidentialite;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const withEmail = (s) => esc(s).replace('{email}', `<a href="mailto:${site.email}">${site.email}</a>`);
+%>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow"><%= c.eyebrow %></p>
+    <h1><%= c.h1 %></h1>
+    <p class="lead"><%= c.lead %></p>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap legal">
+    <% c.sections.forEach((s) => { %>
+      <div class="legal-item">
+        <h2><%= s.h %></h2>
+        <div><% s.p.forEach((p) => { %><p><%- withEmail(p) %></p><% }) %></div>
+      </div>
+    <% }) %>
+    <p class="note"><%= c.updated %></p>
+  </div>
+</section>
+
+<%- include('partials/bottom') %>

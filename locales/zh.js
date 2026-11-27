@@ -4,9 +4,11 @@ module.exports = {
   name: '中文',
   htmlLang: 'zh-Hans',
 
-  slugs: { home: '', artistes: 'artists', association: 'association', espace: 'space', edition: 'publishing', soutenir: 'support', contact: 'contact' },
+  slugs: { home: '', artistes: 'artists', association: 'association', espace: 'space', edition: 'publishing', soutenir: 'support', contact: 'contact', amis: 'friends', confidentialite: 'privacy' },
   nav: { association: '关于协会', artistes: '艺术家', espace: '艺术空间', edition: '艺术出版', soutenir: '支持我们', contact: '联系我们' },
   titles: {
+    amis: 'AZAC 之友',
+    confidentialite: '隐私政策',
     home: '以艺术连接文化',
     artistes: '艺术家',
     association: '关于协会',
@@ -17,6 +19,8 @@ module.exports = {
   },
 
   ui: {
+    friends: '成为 AZAC 之友',
+    privacy: '隐私政策',
     description: 'Zeng Art & Culture 协会位于瑞士 La Tour-de-Peilz，致力于搭建瑞士与中国艺术界之间的桥梁。',
     skip: '跳至正文',
     menu: '菜单',
@@ -315,6 +319,8 @@ module.exports = {
     quote: '支持 Zeng Art & Culture 协会，就是帮助为艺术家、公众以及瑞中两国文化打造一个长久的相遇之所。',
     cta: '成为合作伙伴',
     dossier: '如需包含预算与融资计划的完整项目介绍，欢迎来信索取。',
+    friendsCta: '成为 AZAC 之友',
+    friendsText: '希望长期支持我们？欢迎加入 AZAC 之友。',
     donate: {
       label: '捐款',
       h2: '支持协会',
@@ -328,6 +334,69 @@ module.exports = {
       copy: '复制',
       copied: '已复制',
     },
+  },
+
+  amis: {
+    eyebrow: 'AZAC 之友',
+    h1: '成为 AZAC 之友',
+    lead: '加入 AZAC 之友，您每年都在支持艺术家的酬劳、展览的制作与书籍的出版——同时享受围绕艺术、书籍与茶的特别时光。',
+    categoriesLabel: '年费',
+    categoriesH2: '选择您的方案',
+    from: '起',
+    fromAfter: true, // « dès » placé après le montant (chinois)
+    perYear: '每年',
+    choose: '选择',
+    benefitsLabel: '会员权益',
+    benefitsH2: '您将获得',
+    benefits: [
+      { h: '所有会员', list: ['每场开幕式的邀请（每季约 10 场）', '协会出版书籍 9 折优惠', '电子通讯，率先获知展览计划', '每年一次专属茶会，与艺术家见面'] },
+      { h: '赞助人', list: ['享有所有会员权益', '每年赠送一本书', '如您愿意，名字将列入致谢名单'] },
+      { h: '企业与机构', list: ['享有所有会员权益', '您的标志将出现在网站及本季出版物中', '为您的员工或客户安排一次展览专场导览'] },
+    ],
+    formLabel: '报名',
+    formH2: '加入 AZAC 之友',
+    formLead: '请填写此表格，您将收到附有付款信息的确认邮件。',
+    fields: { category: '方案', name: '姓名', email: '电子邮件', address: '邮寄地址（选填）', message: '留言（选填）', consent: '我同意协会根据{privacy}使用这些信息管理我的会员资格。' },
+    errors: { category: '请选择一个方案。', name: '请填写您的姓名。', email: '请填写有效的电子邮件地址。', consent: '请同意我们使用您的信息。' },
+    submit: '提交报名',
+    disabled: '在线报名即将开放。在此之前，请发送邮件至 {email}，并注明您选择的方案。',
+    sentH: '谢谢，欢迎加入 AZAC 之友！',
+    sent: '您的报名已收到，确认邮件已发送。如需缴纳年费，请用银行 App 扫描下方二维码。',
+    failed: '发送失败。请稍后再试，或直接写信至 {email}。',
+    payLabel: '付款',
+    payH2: '缴纳年费',
+    payLead: '用银行 App 扫描您所选方案的二维码，金额与附言已自动填写。标有“起”的方案可自行提高金额。（适用于瑞士银行账户）',
+    reference: '附言',
+    notesLabel: '须知',
+    notes: [
+      '年费适用于当前自然年度。',
+      '成为 AZAC 之友并不意味着成为协会章程意义上的会员。',
+      '所有年费将全部用于协会的文化活动。',
+    ],
+    mail: {
+      subject: '欢迎加入 AZAC 之友',
+      hello: '{name}，您好：',
+      thanks: '感谢您加入 AZAC 之友，方案：“{category}”（每年 {amount}）。',
+      payment: '年费缴纳信息：',
+      reference: '附言',
+      qr: '付款二维码也可在此查看：',
+      bye: '期待在下一场开幕式与您相见。',
+    },
+  },
+
+  confidentialite: {
+    eyebrow: '隐私',
+    h1: '隐私政策',
+    lead: 'Zeng Art & Culture 协会如何依照瑞士《联邦数据保护法》（FADP）处理您的个人信息。',
+    sections: [
+      { h: '负责方', p: ['Association Zeng Art & Culture，Route de Chailly 108, 1814 La Tour-de-Peilz，瑞士。联系方式：{email}。'] },
+      { h: '收集的信息', p: ['当您加入 AZAC 之友或给我们写信时，我们会收到您提供的信息：姓名、电子邮件、邮寄地址和留言。', '本网站不使用广告 Cookie，也不使用流量统计工具。与所有网站一样，我们的主机服务商会出于安全目的记录技术连接数据（IP 地址、日期、访问页面）。'] },
+      { h: '用途', p: ['您的信息仅用于管理会员资格、发送邀请与电子通讯以及回复您的来信，绝不出售或转交第三方。'] },
+      { h: '托管', p: ['网站及邮件由位于瑞士日内瓦的 Infomaniak Network SA 托管。'] },
+      { h: '保存期限', p: ['在您作为 AZAC 之友期间我们将保存您的信息，之后最多保存两年，法律另有规定（如会计）的除外。'] },
+      { h: '您的权利', p: ['您可随时写信至 {email}，要求查阅、更正或删除您的信息，或退订电子通讯。'] },
+    ],
+    updated: '最后更新：2026 年 11 月',
   },
 
   contact: {

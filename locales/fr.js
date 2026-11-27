@@ -4,9 +4,11 @@ module.exports = {
   name: 'Français',
   htmlLang: 'fr',
 
-  slugs: { home: '', artistes: 'artistes', association: 'association', espace: 'espace', edition: 'edition', soutenir: 'soutenir', contact: 'contact' },
+  slugs: { home: '', artistes: 'artistes', association: 'association', espace: 'espace', edition: 'edition', soutenir: 'soutenir', contact: 'contact', amis: 'amis', confidentialite: 'confidentialite' },
   nav: { association: 'L’association', artistes: 'Artistes', espace: 'L’espace', edition: 'Édition', soutenir: 'Soutenir', contact: 'Contact' },
   titles: {
+    amis: 'Amis d’AZAC',
+    confidentialite: 'Protection des données',
     home: 'Là où l’art relie les cultures',
     artistes: 'Artistes',
     association: 'L’association',
@@ -17,6 +19,8 @@ module.exports = {
   },
 
   ui: {
+    friends: 'Devenir ami·e d’AZAC',
+    privacy: 'Protection des données',
     description: 'L’Association Zeng Art & Culture crée des passerelles entre les scènes artistiques suisse et chinoise, à La Tour-de-Peilz.',
     skip: 'Aller au contenu',
     menu: 'Menu',
@@ -315,6 +319,8 @@ module.exports = {
     quote: 'Soutenir l’Association Zeng Art & Culture, c’est contribuer à créer un espace durable de rencontre entre artistes, publics et cultures suisse et chinoise.',
     cta: 'Devenir partenaire',
     dossier: 'Notre dossier de présentation complet, avec budget et plan de financement, est disponible sur demande.',
+    friendsCta: 'Devenir ami·e d’AZAC',
+    friendsText: 'Vous souhaitez nous soutenir dans la durée ? Rejoignez les Amis d’AZAC.',
     donate: {
       label: 'Faire un don',
       h2: 'Soutenir l’association',
@@ -328,6 +334,69 @@ module.exports = {
       copy: 'Copier',
       copied: 'Copié',
     },
+  },
+
+  amis: {
+    eyebrow: 'Amis d’AZAC',
+    h1: 'Devenez ami·e d’AZAC',
+    lead: 'En rejoignant les Amis d’AZAC, vous soutenez chaque année la rémunération des artistes, la production des expositions et l’édition des livres — et vous profitez de moments privilégiés autour de l’art, des livres et du thé.',
+    categoriesLabel: 'Cotisations annuelles',
+    categoriesH2: 'Choisissez votre formule',
+    from: 'dès',
+    fromAfter: false, // « dès » placé après le montant (chinois)
+    perYear: 'par année',
+    choose: 'Choisir',
+    benefitsLabel: 'Vos avantages',
+    benefitsH2: 'Ce que vous recevez',
+    benefits: [
+      { h: 'Tous les Amis', list: ['Une invitation à chaque vernissage (environ 10 par saison)', '10 % de réduction sur les livres de l’association', 'La newsletter, avec la programmation en avant-première', 'Une cérémonie du thé réservée aux Amis, avec rencontre d’artistes, une fois par an'] },
+      { h: 'Bienfaiteurs', list: ['Tous les avantages des Amis', 'Un livre offert chaque année', 'Votre nom parmi les remerciements, si vous le souhaitez'] },
+      { h: 'Entreprises et institutions', list: ['Tous les avantages des Amis', 'Votre logo sur le site et dans les publications de la saison', 'Une visite privée d’une exposition pour vos collaborateurs ou vos clients'] },
+    ],
+    formLabel: 'Inscription',
+    formH2: 'Rejoindre les Amis',
+    formLead: 'Remplissez ce formulaire : vous recevrez une confirmation par e-mail avec les informations de paiement.',
+    fields: { category: 'Formule', name: 'Prénom et nom', email: 'E-mail', address: 'Adresse postale (facultatif)', message: 'Message (facultatif)', consent: 'J’accepte que l’association utilise ces données pour gérer mon adhésion, selon la {privacy}.' },
+    errors: { category: 'Choisissez une formule.', name: 'Indiquez votre nom.', email: 'Indiquez une adresse e-mail valide.', consent: 'Merci d’accepter l’utilisation de vos données.' },
+    submit: 'Envoyer mon inscription',
+    disabled: 'L’inscription en ligne sera bientôt disponible. En attendant, écrivez-nous à {email} en indiquant la formule choisie.',
+    sentH: 'Merci et bienvenue parmi les Amis d’AZAC !',
+    sent: 'Votre inscription est bien enregistrée. Un e-mail de confirmation vous a été envoyé. Pour régler votre cotisation, scannez le QR-code ci-dessous avec l’app de votre banque.',
+    failed: 'L’envoi n’a pas fonctionné. Réessayez dans quelques minutes, ou écrivez-nous directement à {email}.',
+    payLabel: 'Paiement',
+    payH2: 'Régler votre cotisation',
+    payLead: 'Scannez le QR-code de votre formule avec l’app de votre banque : le montant et la référence sont déjà remplis. Pour les formules « dès », vous pouvez augmenter le montant.',
+    reference: 'Communication',
+    notesLabel: 'Bon à savoir',
+    notes: [
+      'La cotisation est valable pour l’année civile en cours.',
+      'Devenir ami·e d’AZAC ne confère pas la qualité de membre de l’association au sens de ses statuts.',
+      'Les cotisations sont intégralement affectées aux activités culturelles de l’association.',
+    ],
+    mail: {
+      subject: 'Bienvenue parmi les Amis d’AZAC',
+      hello: 'Bonjour {name},',
+      thanks: 'Merci pour votre inscription aux Amis d’AZAC, formule « {category} » ({amount} par année).',
+      payment: 'Pour régler votre cotisation :',
+      reference: 'Communication',
+      qr: 'Le QR-code de paiement est aussi disponible ici :',
+      bye: 'Au plaisir de vous accueillir à un prochain vernissage,',
+    },
+  },
+
+  confidentialite: {
+    eyebrow: 'Protection des données',
+    h1: 'Protection des données',
+    lead: 'Comment l’Association Zeng Art & Culture traite vos données personnelles, conformément à la loi fédérale sur la protection des données (LPD).',
+    sections: [
+      { h: 'Responsable', p: ['Association Zeng Art & Culture, Route de Chailly 108, 1814 La Tour-de-Peilz, Suisse. Contact : {email}.'] },
+      { h: 'Données collectées', p: ['Lorsque vous vous inscrivez aux Amis d’AZAC ou nous écrivez, nous recevons les informations que vous nous transmettez : nom, adresse e-mail, adresse postale et message.', 'Le site n’utilise ni cookies publicitaires ni outil de mesure d’audience. Comme tout site web, notre hébergeur enregistre des données techniques de connexion (adresse IP, date, page consultée) à des fins de sécurité.'] },
+      { h: 'Utilisation', p: ['Vos données servent uniquement à gérer votre adhésion, à vous envoyer les invitations et la newsletter, et à répondre à vos messages. Elles ne sont ni vendues ni transmises à des tiers.'] },
+      { h: 'Hébergement', p: ['Le site et la messagerie sont hébergés en Suisse par Infomaniak Network SA, à Genève.'] },
+      { h: 'Durée de conservation', p: ['Nous conservons vos données tant que vous êtes ami·e d’AZAC, puis au maximum deux ans, sauf obligation légale de conservation (comptabilité).'] },
+      { h: 'Vos droits', p: ['Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou vous désinscrire de la newsletter, en écrivant à {email}.'] },
+    ],
+    updated: 'Dernière mise à jour : novembre 2026',
   },
 
   contact: {

@@ -44,3 +44,9 @@ document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
     } catch (e) { /* presse-papiers indisponible : l'IBAN reste sélectionnable */ }
   });
 });
+
+// Page Amis : le bouton « Choisir » d'une formule la sélectionne dans le formulaire
+const planSelect = document.getElementById('plan');
+document.querySelectorAll('[data-plan]').forEach((link) => {
+  link.addEventListener('click', () => { if (planSelect) planSelect.value = link.dataset.plan; });
+});

@@ -12,12 +12,12 @@
       </div>
       <div>
         <p class="label"><%= t.ui.navigation %></p>
-        <p><% ['association', 'artistes', 'espace', 'edition', 'soutenir'].forEach((p, i) => { %><%- i ? '<br>' : '' %><a href="<%= url(p) %>"><%= t.nav[p] %></a><% }) %></p>
+        <p><% ['association', 'artistes', 'espace', 'edition', 'soutenir'].forEach((p, i) => { %><%- i ? '<br>' : '' %><a href="<%= url(p) %>"><%= t.nav[p] %></a><% }) %><br><a href="<%= url('amis') %>"><%= t.titles.amis %></a></p>
       </div>
     </div>
     <div class="wrap footer-legal">
       <span>© <%= year %> <%= site.name %></span>
-      <span><%= t.ui.nonprofit %></span>
+      <span><%= t.ui.nonprofit %> · <a href="<%= url('confidentialite') %>"><%= t.ui.privacy %></a></span>
     </div>
   </footer>
   <script src="/js/main.js?v=<%= v('js/main.js') %>" defer></script>

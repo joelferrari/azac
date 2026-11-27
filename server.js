@@ -25,10 +25,11 @@ const LANGS = ['fr', 'en', 'de', 'zh'];
 const DEFAULT_LANG = LANGS[0];
 const artists = require('./data/artistes');
 const books = require('./data/livres');
+const amis = require('./lib/amis');
 const locales = Object.fromEntries(LANGS.map((l) => [l, require(`./locales/${l}`)]));
 
 // Pages du site (les adresses traduites sont dans locales/*.js → slugs)
-const PAGES = ['home', 'association', 'artistes', 'espace', 'edition', 'soutenir', 'contact'];
+const PAGES = ['home', 'association', 'artistes', 'espace', 'edition', 'soutenir', 'amis', 'contact', 'confidentialite'];
 
 const urlFor = (lang, page) => {
   const slug = locales[lang].slugs[page];
@@ -47,6 +48,7 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('strict routing', false);
 app.disable('x-powered-by');
+app.set('trust proxy', true); // Infomaniak : l'adresse du visiteur arrive par le proxy (limite anti-abus)
 
 // www.azac.ch → azac.ch (une seule adresse principale, en gardant la page demandée)
 app.use((req, res, next) => {
@@ -57,7 +59,7 @@ app.use((req, res, next) => {
 
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1d' }));
 
-const render = (res, lang, page, view, status = 200) => {
+const render = (res, lang, page, view, status = 200, extra = {}) => {
   const t = locales[lang];
   res.status(status).render(view, {
     t,
@@ -73,6 +75,9 @@ const render = (res, lang, page, view, status = 200) => {
     title: page === '404' ? t.ui.notFoundTitle : t.titles[page],
     year: new Date().getFullYear(),
     v: assetVersion,
+    amisCategories: amis.categories,
+    form: { enabled: amis.enabled, values: {}, errors: {}, sent: false, failed: false },
+    ...extra,
   });
 };
 
@@ -85,6 +90,27 @@ app.get('/', (req, res) => {
 LANGS.forEach((lang) => {
   PAGES.forEach((page) => {
     app.get(urlFor(lang, page).replace(/\/$/, '') || '/', (req, res) => render(res, lang, page, page === 'home' ? 'index' : page));
+  });
+});
+
+// Inscription aux Amis d'AZAC (formulaire de la page Amis)
+app.use(express.urlencoded({ extended: false, limit: '20kb' }));
+LANGS.forEach((lang) => {
+  app.post(urlFor(lang, 'amis').replace(/\/$/, ''), async (req, res) => {
+    // Champ piège invisible : rempli uniquement par les robots
+    if (req.body.website) return res.redirect(303, urlFor(lang, 'amis'));
+    const { values, errors } = amis.parse(req.body);
+    const form = { enabled: amis.enabled, values, errors, sent: false, failed: false };
+    if (Object.keys(errors).length || !amis.enabled) return render(res, lang, 'amis', 'amis', 400, { form });
+    if (amis.tooMany(req.ip)) return render(res, lang, 'amis', 'amis', 429, { form: { ...form, failed: true } });
+    try {
+      const pageUrl = `${req.protocol}://${req.get('host')}${urlFor(lang, 'amis')}`;
+      await amis.send({ values, lang, t: locales[lang], site, pageUrl });
+      render(res, lang, 'amis', 'amis', 200, { form: { ...form, sent: true } });
+    } catch (err) {
+      console.error('Envoi des e-mails des Amis impossible :', err.message);
+      render(res, lang, 'amis', 'amis', 502, { form: { ...form, failed: true } });
+    }
   });
 });
 

@@ -4,9 +4,11 @@ module.exports = {
   name: 'English',
   htmlLang: 'en',
 
-  slugs: { home: '', artistes: 'artists', association: 'about', espace: 'space', edition: 'publishing', soutenir: 'support', contact: 'contact' },
+  slugs: { home: '', artistes: 'artists', association: 'about', espace: 'space', edition: 'publishing', soutenir: 'support', contact: 'contact', amis: 'friends', confidentialite: 'privacy' },
   nav: { association: 'About', artistes: 'Artists', espace: 'The space', edition: 'Publishing', soutenir: 'Support', contact: 'Contact' },
   titles: {
+    amis: 'Friends of AZAC',
+    confidentialite: 'Privacy policy',
     home: 'Where art connects cultures',
     artistes: 'Artists',
     association: 'About us',
@@ -17,6 +19,8 @@ module.exports = {
   },
 
   ui: {
+    friends: 'Become a Friend of AZAC',
+    privacy: 'Privacy policy',
     description: 'The Zeng Art & Culture Association builds bridges between the Swiss and Chinese art scenes, in La Tour-de-Peilz, Switzerland.',
     skip: 'Skip to content',
     menu: 'Menu',
@@ -315,6 +319,8 @@ module.exports = {
     quote: 'Supporting the Zeng Art & Culture Association means helping to create a lasting meeting place for artists, audiences, and Swiss and Chinese cultures.',
     cta: 'Become a partner',
     dossier: 'Our full presentation dossier, including budget and financing plan, is available on request.',
+    friendsCta: 'Become a Friend of AZAC',
+    friendsText: 'Would you like to support us over time? Join the Friends of AZAC.',
     donate: {
       label: 'Make a donation',
       h2: 'Support the association',
@@ -328,6 +334,69 @@ module.exports = {
       copy: 'Copy',
       copied: 'Copied',
     },
+  },
+
+  amis: {
+    eyebrow: 'Friends of AZAC',
+    h1: 'Become a Friend of AZAC',
+    lead: 'By joining the Friends of AZAC, you support each year the artists’ fees, the production of exhibitions and the publishing of books — and you enjoy special moments around art, books and tea.',
+    categoriesLabel: 'Annual fees',
+    categoriesH2: 'Choose your membership',
+    from: 'from',
+    fromAfter: false, // « dès » placé après le montant (chinois)
+    perYear: 'per year',
+    choose: 'Choose',
+    benefitsLabel: 'Your benefits',
+    benefitsH2: 'What you receive',
+    benefits: [
+      { h: 'All Friends', list: ['An invitation to every opening (about 10 per season)', '10% off the association’s books', 'The newsletter, with the programme announced first', 'A tea ceremony reserved for Friends, with artists, once a year'] },
+      { h: 'Patrons', list: ['All the benefits of Friends', 'A free book every year', 'Your name in our acknowledgements, if you wish'] },
+      { h: 'Companies and institutions', list: ['All the benefits of Friends', 'Your logo on the website and in the season’s publications', 'A private visit of an exhibition for your staff or clients'] },
+    ],
+    formLabel: 'Sign up',
+    formH2: 'Join the Friends',
+    formLead: 'Fill in this form: you will receive a confirmation email with the payment details.',
+    fields: { category: 'Membership', name: 'First and last name', email: 'Email', address: 'Postal address (optional)', message: 'Message (optional)', consent: 'I agree that the association may use this data to manage my membership, as described in the {privacy}.' },
+    errors: { category: 'Please choose a membership.', name: 'Please enter your name.', email: 'Please enter a valid email address.', consent: 'Please agree to the use of your data.' },
+    submit: 'Send my registration',
+    disabled: 'Online registration will be available soon. In the meantime, write to us at {email} stating your chosen membership.',
+    sentH: 'Thank you, and welcome to the Friends of AZAC!',
+    sent: 'Your registration has been received. A confirmation email is on its way. To pay your fee, scan the QR code below with your banking app.',
+    failed: 'Sending failed. Please try again in a few minutes, or write to us directly at {email}.',
+    payLabel: 'Payment',
+    payH2: 'Pay your fee',
+    payLead: 'Scan the QR code for your membership with your banking app: the amount and reference are already filled in. For “from” memberships, you can increase the amount. (Swiss bank accounts)',
+    reference: 'Reference',
+    notesLabel: 'Good to know',
+    notes: [
+      'The fee is valid for the current calendar year.',
+      'Becoming a Friend of AZAC does not make you a member of the association within the meaning of its statutes.',
+      'All fees go to the association’s cultural activities.',
+    ],
+    mail: {
+      subject: 'Welcome to the Friends of AZAC',
+      hello: 'Dear {name},',
+      thanks: 'Thank you for joining the Friends of AZAC, “{category}” membership ({amount} per year).',
+      payment: 'To pay your fee:',
+      reference: 'Reference',
+      qr: 'The payment QR code is also available here:',
+      bye: 'We look forward to welcoming you at an upcoming opening,',
+    },
+  },
+
+  confidentialite: {
+    eyebrow: 'Privacy',
+    h1: 'Privacy policy',
+    lead: 'How the Zeng Art & Culture Association processes your personal data, in accordance with the Swiss Federal Act on Data Protection (FADP).',
+    sections: [
+      { h: 'Controller', p: ['Association Zeng Art & Culture, Route de Chailly 108, 1814 La Tour-de-Peilz, Switzerland. Contact: {email}.'] },
+      { h: 'Data collected', p: ['When you join the Friends of AZAC or write to us, we receive the information you provide: name, email address, postal address and message.', 'The website uses no advertising cookies and no audience-measurement tools. Like any website, our host records technical connection data (IP address, date, page viewed) for security purposes.'] },
+      { h: 'Use', p: ['Your data is used only to manage your membership, send you invitations and the newsletter, and reply to your messages. It is never sold or passed on to third parties.'] },
+      { h: 'Hosting', p: ['The website and email are hosted in Switzerland by Infomaniak Network SA, Geneva.'] },
+      { h: 'Retention', p: ['We keep your data while you are a Friend of AZAC, then for at most two years, unless the law requires longer retention (accounting).'] },
+      { h: 'Your rights', p: ['You may at any time ask to access, correct or delete your data, or unsubscribe from the newsletter, by writing to {email}.'] },
+    ],
+    updated: 'Last updated: November 2026',
   },
 
   contact: {
