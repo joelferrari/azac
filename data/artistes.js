@@ -26,6 +26,10 @@ module.exports = [
       zh: 'Charles MORGAN 1951 年生于伦敦附近，自 1964 年起在瑞士生活和工作。他早年学习珠宝金工，1974 年起定居沃韦，以金属、回收物件、马达与电子元件创作动态雕塑，融合机械的精准、幽默与诗意。',
     },
     works: [
+      { file: 'charles-morgan-4', width: 1200, height: 1600, title: { fr: 'Time-Finder', en: 'Time-Finder', de: 'Time-Finder', zh: 'Time-Finder' }, year: 2023 },
+      { file: 'charles-morgan-3', width: 1499, height: 1600, title: { fr: 'Fevi', en: 'Fevi', de: 'Fevi', zh: 'Fevi' }, year: 2019 },
+      { file: 'charles-morgan-5', width: 1201, height: 1600, title: { fr: 'Tourne-Boule', en: 'Tourne-Boule', de: 'Tourne-Boule', zh: 'Tourne-Boule' }, year: 2022 },
+      { file: 'charles-morgan-2', width: 901, height: 1600, title: { fr: 'Centurion', en: 'Centurion', de: 'Centurion', zh: 'Centurion' }, year: 2003 },
       { file: 'charles-morgan-1', width: 361, height: 600 },
     ],
   },
@@ -112,8 +116,12 @@ module.exports = [
       zh: 'Lisa VOISARD 生于 1992 年，现为洛桑的插画师。她诗意而多彩的画面灵感来自植物、动物、风景与日常生活。她还撰写并绘制关于自然保护的图书。',
     },
     works: [
-      { file: 'lisa-voisard-1', width: 459, height: 435 },
+      { file: 'lisa-voisard-5', width: 1204, height: 1600, title: { fr: 'Banksia speciosa', en: 'Banksia speciosa', de: 'Banksia speciosa', zh: 'Banksia speciosa' } },
+      { file: 'lisa-voisard-3', width: 1600, height: 1204, title: { fr: 'Forêt', en: 'Forest', de: 'Wald', zh: '森林' } },
+      { file: 'lisa-voisard-4', width: 1600, height: 1137, title: { fr: 'Huîtriers pies', en: 'Oystercatchers', de: 'Austernfischer', zh: '蛎鹬' } },
       { file: 'lisa-voisard-2', width: 753, height: 1000 },
+      { file: 'lisa-voisard-6', width: 1600, height: 806, title: { fr: 'Baleine à bosse', en: 'Humpback whale', de: 'Buckelwal', zh: '座头鲸' } },
+      { file: 'lisa-voisard-1', width: 459, height: 435 },
     ],
   },
   {
@@ -133,6 +141,10 @@ module.exports = [
       zh: 'Caroline TSCHUMI 生于 1983 年，在 Riex 生活和工作。她毕业于日内瓦高等艺术与设计学院（HEAD–Genève），以素描和绘画为主，画中充满神话、奇幻与迷幻的形象。她的创作也延伸至装置与声音。',
     },
     works: [
+      { file: 'caroline-tschumi-2', width: 1066, height: 1600, title: { fr: 'Spectres et plectres n°2', en: 'Spectres et plectres no. 2', de: 'Spectres et plectres Nr. 2', zh: 'Spectres et plectres 第 2 号' }, year: 2023, size: '29,7 × 21 cm' },
+      { file: 'caroline-tschumi-4', width: 1600, height: 1067, title: { fr: 'Trois sur le toit', en: 'Three on the Roof', de: 'Drei auf dem Dach', zh: '屋顶上的三个' }, year: 2024, size: '50 × 70 cm' },
+      { file: 'caroline-tschumi-3', width: 1066, height: 1600, title: { fr: 'Spectres et plectres n°7', en: 'Spectres et plectres no. 7', de: 'Spectres et plectres Nr. 7', zh: 'Spectres et plectres 第 7 号' }, year: 2023, size: '29,7 × 21 cm' },
+      { file: 'caroline-tschumi-5', width: 1130, height: 1600, title: { fr: 'Sans titre', en: 'Untitled', de: 'Ohne Titel', zh: '无题' }, year: 2022, size: '42 × 29,7 cm' },
       { file: 'caroline-tschumi-1', width: 378, height: 529 },
     ],
   },
