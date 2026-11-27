@@ -12,6 +12,29 @@
   </div>
 </header>
 
+<section class="section-dark team" id="qui-sommes-nous">
+  <div class="wrap">
+    <p class="label"><%= a.committee.label %></p>
+    <h2><%= a.committee.h2 %></h2>
+    <p class="lead soft" style="max-width:62ch;margin-top:1.4rem"><%= a.committee.lead %></p>
+    <div class="founders">
+      <% a.committee.people.forEach((p) => { %>
+        <article class="founder">
+          <img class="portrait" src="/img/artistes/portrait-<%= p.portrait %>.jpg" width="160" height="160" loading="lazy" alt="<%= p.name %>">
+          <div>
+            <p class="label"><%= p.role %></p>
+            <h3><%= p.name %></h3>
+            <p class="founder-desc"><%= p.desc %></p>
+            <p class="soft"><%= p.bio %></p>
+            <a class="founder-link" href="<%= url('artistes') %>#<%= p.artist %>"><%= a.committee.artistLink %> →</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <p class="soft team-note"><%= a.committee.note %></p>
+  </div>
+</section>
+
 <section>
   <div class="wrap split">
     <div><p class="label"><%= a.mission.label %></p><h2><%= a.mission.h2 %></h2></div>
@@ -48,18 +71,5 @@
   </div>
 </section>
 
-<section class="section-dark">
-  <div class="wrap">
-    <p class="label"><%= a.committee.label %></p>
-    <h2><%= a.committee.h2 %></h2>
-    <p class="lead soft" style="max-width:60ch;margin-top:1.4rem"><%= a.committee.lead %></p>
-    <div class="people">
-      <% a.committee.people.forEach((p) => { %>
-        <div class="person"><h3><%= p.name %></h3><p class="label"><%= p.role %></p><% if (p.desc) { %><p class="soft"><%= p.desc %></p><% } %></div>
-      <% }) %>
-    </div>
-    <p class="soft" style="max-width:70ch"><%= a.committee.note %></p>
-  </div>
-</section>
 
 <%- include('partials/bottom') %>

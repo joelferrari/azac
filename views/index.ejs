@@ -45,6 +45,7 @@
     <div class="reveal">
       <p class="lead"><%= h.presentation.lead %></p>
       <% h.presentation.paras.forEach((p) => { %><p><%= p %></p><% }) %>
+      <div class="actions"><a class="btn" href="<%= url('association') %>#qui-sommes-nous"><%= t.association.committee.label %></a></div>
     </div>
   </div>
 </section>

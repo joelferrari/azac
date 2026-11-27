@@ -355,3 +355,16 @@ html:lang(zh) .label, html:lang(zh) .eyebrow, html:lang(zh) .nav a, html:lang(zh
 /* Mots très longs (allemand) : césure automatique dans les titres plutôt que de déborder */
 h1, h2, h3 { overflow-wrap: break-word; }
 html:lang(de) h1, html:lang(de) h2, html:lang(de) h3 { hyphens: auto; }
+
+/* ---------- Qui sommes-nous (page L'association) ---------- */
+.founders { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: 3rem; }
+.founder { display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 2.5vw, 32px); align-items: start; }
+.founder .portrait { width: clamp(96px, 11vw, 150px); }
+.founder h3 { font-size: 1.5rem; text-transform: none; letter-spacing: -0.01em; margin-bottom: .4rem; }
+.founder .label { margin: 0 0 .4rem; color: #c9b39c; }
+.founder-desc { font-style: italic; color: var(--paper); margin-bottom: .8rem; }
+.founder-link { font-family: var(--font-wide); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: var(--paper); }
+.team-note { max-width: 70ch; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #3a3936; }
+@media (max-width: 900px) { .founders { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .founder { grid-template-columns: 1fr; } }
+html:lang(zh) .founder-desc, html:lang(zh) .work-title em { font-style: normal; }
