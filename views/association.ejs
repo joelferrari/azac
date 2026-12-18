@@ -20,10 +20,10 @@
     <div class="founders">
       <% a.committee.people.forEach((p) => { %>
         <article class="founder">
-          <img class="portrait" src="/img/artistes/portrait-<%= p.portrait %>.jpg" width="160" height="160" loading="lazy" alt="<%= p.name %>">
+          <img class="portrait" src="/img/artistes/portrait-<%= p.portrait %>.jpg" width="160" height="160" loading="lazy" alt="<%= nom(p.name) %>">
           <div>
             <p class="label"><%= p.role %></p>
-            <h3><%= p.name %></h3>
+            <h3><%= nom(p.name) %></h3>
             <p class="founder-desc"><%= p.desc %></p>
             <p class="soft"><%= p.bio %></p>
             <a class="founder-link" href="<%= url('artistes') %>#<%= p.artist %>"><%= a.committee.artistLink %> →</a>

@@ -26,6 +26,7 @@ const DEFAULT_LANG = LANGS[0];
 const artists = require('./data/artistes');
 const books = require('./data/livres');
 const amis = require('./lib/amis');
+const nomsChinois = require('./data/noms-chinois');
 const locales = Object.fromEntries(LANGS.map((l) => [l, require(`./locales/${l}`)]));
 
 // Pages du site (les adresses traduites sont dans locales/*.js → slugs)
@@ -75,6 +76,8 @@ const render = (res, lang, page, view, status = 200, extra = {}) => {
     title: page === '404' ? t.ui.notFoundTitle : t.titles[page],
     year: new Date().getFullYear(),
     v: assetVersion,
+    // Nom d'une personne : en chinois, suivi de son nom chinois (« MA Jin 麻进 »)
+    nom: (name) => (lang === 'zh' && nomsChinois[name] ? `${name} ${nomsChinois[name]}` : name),
     amisCategories: amis.categories,
     form: { enabled: amis.enabled, values: {}, errors: {}, sent: false, failed: false },
     ...extra,

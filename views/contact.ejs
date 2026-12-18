@@ -15,7 +15,7 @@
     <ul class="contact-list">
       <li><p class="label"><%= c.email %></p><a class="v" href="mailto:<%= site.email %>"><%= site.email %></a></li>
       <li><p class="label"><%= c.place %></p><span class="v"><%= c.placeValue %></span></li>
-      <li><p class="label"><%= c.committee %></p><span class="v"><% t.association.committee.people.forEach((p, i) => { %><%- i ? '<br>' : '' %><%= p.name %> · <%= p.role %><% }) %></span></li>
+      <li><p class="label"><%= c.committee %></p><span class="v"><% t.association.committee.people.forEach((p, i) => { %><%- i ? '<br>' : '' %><%= nom(p.name) %> · <%= p.role %><% }) %></span></li>
     </ul>
   </div>
 </section>

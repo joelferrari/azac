@@ -7,7 +7,7 @@
     <h1><%= p.h1 %></h1>
     <p class="lead"><%= p.lead %></p>
     <nav class="artist-index" aria-label="<%= p.eyebrow %>">
-      <% artists.forEach((a) => { %><a href="#<%= a.id %>"><%= a.name %></a><% }) %>
+      <% artists.forEach((a) => { %><a href="#<%= a.id %>"><%= nom(a.name) %></a><% }) %>
     </nav>
   </div>
 </header>
@@ -16,10 +16,10 @@
 <section id="<%= a.id %>" class="artist<%= i % 2 ? ' section-tint' : '' %>">
   <div class="wrap">
     <header class="artist-head">
-      <img class="portrait" src="/img/artistes/portrait-<%= a.id %>.jpg" width="120" height="120" loading="lazy" alt="<%= a.name %>">
+      <img class="portrait" src="/img/artistes/portrait-<%= a.id %>.jpg" width="120" height="120" loading="lazy" alt="<%= nom(a.name) %>">
       <div>
         <p class="label"><%= t.artists.countries[a.country] %></p>
-        <h2><%= a.name %></h2>
+        <h2><%= nom(a.name) %></h2>
         <p class="muted"><%= a.discipline[lang] %></p>
       </div>
     </header>

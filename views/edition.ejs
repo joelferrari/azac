@@ -25,11 +25,11 @@
       <article class="book" id="<%= b.id %>">
         <a class="book-main" href="/img/livres/<%= main.file %>.jpg" target="_blank" rel="noopener" aria-label="<%= t.artists.enlarge %> — <%= b.title %>">
           <img src="/img/livres/<%= main.file %>-800.jpg" srcset="/img/livres/<%= main.file %>-800.jpg 800w, /img/livres/<%= main.file %>.jpg <%= main.width %>w" sizes="(max-width: 820px) 100vw, 50vw"
-               width="<%= main.width %>" height="<%= main.height %>" loading="lazy" decoding="async" alt="<%= b.title %> — <%= b.author %>">
+               width="<%= main.width %>" height="<%= main.height %>" loading="lazy" decoding="async" alt="<%= b.title %> — <%= nom(b.author) %>">
         </a>
         <div class="book-text">
           <h3 class="book-title"><%= b.title %></h3>
-          <p class="book-meta"><%= b.author %><% if (b.years) { %> · <%= b.years %><% } %></p>
+          <p class="book-meta"><%= nom(b.author) %><% if (b.years) { %> · <%= b.years %><% } %></p>
           <p class="book-sale"><%= e.books.sale %></p>
           <% b.text[lang].forEach((p) => { %><p><%= p %></p><% }) %>
           <div class="book-thumbs">
@@ -54,8 +54,8 @@
     <div class="book-projects">
       <% e.projects.items.forEach((b) => { %>
         <figure>
-          <img src="/img/livres/<%= b.file %>-800.jpg" width="<%= b.file === 'projet-art-of-lacquer' ? 800 : 732 %>" height="800" loading="lazy" decoding="async" alt="<%= b.title %> — <%= b.author %>">
-          <figcaption><strong><%= b.author %></strong><em><%= b.title %></em></figcaption>
+          <img src="/img/livres/<%= b.file %>-800.jpg" width="<%= b.file === 'projet-art-of-lacquer' ? 800 : 732 %>" height="800" loading="lazy" decoding="async" alt="<%= b.title %> — <%= nom(b.author) %>">
+          <figcaption><strong><%= nom(b.author) %></strong><em><%= b.title %></em></figcaption>
         </figure>
       <% }) %>
     </div>
