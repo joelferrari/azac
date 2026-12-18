@@ -243,11 +243,16 @@ module.exports = [
     ],
   },
   {
-    // Ne figure pas dans la présentation de la saison 2027 : conservé sur le site, sans biographie pour l'instant
     id: 'xia-wei',
     name: 'XIA Wei',
     country: 'cn',
     discipline: { fr: 'Écrivain, musicien, peintre', en: 'Writer, musician, painter', de: 'Schriftsteller, Musiker, Maler', zh: '作家、音乐人、画家' },
+    bio: {
+      fr: 'Né en 1975 à Shanghai, XIA Wei est fasciné depuis l’enfance par toutes les formes d’art. Il a exercé différents métiers, qui lui ont apporté une riche expérience de vie. Auteur de quatre romans, il a également enregistré un album de musique instrumentale. Depuis 2020, il se passionne pour la peinture : en expérimentant divers matériaux – toile, papier, acrylique, huile, laque –, il dépeint les traces de la vie humaine.',
+      en: 'Born in 1975 in Shanghai, XIA Wei has been fascinated by all forms of art since childhood. He has worked in a variety of professions, which have given him a rich experience of life. The author of four novels, he has also recorded an album of instrumental music. Since 2020 he has devoted himself to painting: experimenting with mixed media – canvas, paper, acrylic, oil and lacquer – he depicts the traces of human life.',
+      de: 'XIA Wei, 1975 in Shanghai geboren, ist seit seiner Kindheit von allen Kunstformen fasziniert. Er hat in verschiedenen Berufen gearbeitet, die ihm eine reiche Lebenserfahrung geschenkt haben. Er hat vier Romane veröffentlicht und ein Album mit Instrumentalmusik aufgenommen. Seit 2020 widmet er sich der Malerei: Mit unterschiedlichen Materialien – Leinwand, Papier, Acryl, Öl und Lack – zeichnet er die Spuren menschlichen Lebens nach.',
+      zh: '夏蔚1975年出生于上海，自幼迷恋各类艺术形式，从事过不同职业丰富的生活经验。出版过四篇长篇小说，录制过纯音乐专辑，从2020年开始迷恋绘画，通过尝试不同综合材料，画布，纸本，丙烯，油画，大漆等，描绘人类的生活痕迹。',
+    },
     works: [
       { file: 'xia-wei-1', width: 1082, height: 1080 },
       { file: 'xia-wei-2', width: 880, height: 1048 },
